@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffced9" />
+    <meta name="description" content="Zmiksuj maliny, banana i płatki owsiane, przewijając stronę. Przepis na malinowe smoothie z proporcjami na wybraną liczbę porcji." />
+    <title>Malinowe smoothie — frulli</title>
+    <link rel="icon" href="/fruit.svg" type="image/svg+xml" />
+    <link rel="preload" href="/src/fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="sprout" viewBox="0 0 42 25">
+        <path d="M17 24C3 23 0 12 1 4c11 1 19 6 16 20ZM20 24C17 8 31 1 41 1c-1 13-7 21-21 23Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M12 3.2v17.2M4.6 13.1l7.4 7.4 7.4-7.4" />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6.1C9.4 4.5 5.2 4 2.2 5v14c3-1 7.2-.5 9.8 1.1 2.6-1.6 6.8-2.1 9.8-1.1V5c-3-1-7.2-.5-9.8 1.1Zm0 0v14"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 46 56">
+        <path fill="currentColor" d="M21.5 2Q23-2 24.5 2C26 17 30 24 44 26Q48 28 44 30C30 32 26 39 24.5 54Q23 58 21.5 54C20 39 16 32 2 30Q-2 28 2 26C16 24 20 17 21.5 2Z" />
+      </symbol>
+      <symbol id="rays" viewBox="0 0 75 78">
+        <path d="M68 35Q55 3 62 1T72 34Q72 41 68 35M45 47Q7 17 15 11T50 42Q53 49 45 47M37 70Q0 68 1 60T38 65Q44 69 37 70" fill="currentColor" />
+      </symbol>
+      <symbol id="swoop" viewBox="0 0 87 69">
+        <path d="M83 3C56 2 16 19 15 57M3 42c3 7 8 15 12 20 5-7 10-10 19-16" />
+      </symbol>
+    </svg>
+
+    <a class="skip" href="#przepis">Przejdź do przepisu</a>
+    <main>
+      <section class="story" id="start" aria-label="Jak powstaje malinowe smoothie">
+        <div class="stage">
+          <div class="light" aria-hidden="true"></div>
+          <header class="masthead">
+            <a class="logo" href="#start" aria-label="Frulli, wróć na początek">frulli<svg aria-hidden="true"><use href="#sprout"/></svg></a>
+            <nav aria-label="Etapy przygotowania">
+              <button data-go="0" aria-current="step">Składniki</button>
+              <button data-go="1">Miksowanie</button>
+              <button data-go="2">Smoothie</button>
+            </nav>
+            <a class="pill recipe-link" href="#przepis">
+              <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+              Zobacz przepis
+            </a>
+          </header>
+
+          <canvas class="scene" aria-hidden="true"></canvas>
+          <div class="intro">
+            <h1 class="display">
+              <span>Malinowe</span>
+              <span>smoothie</span>
+              <svg class="accent" aria-hidden="true"><use href="#rays"/></svg>
+              <svg class="swash" viewBox="0 0 320 43" aria-hidden="true">
+                <path d="M4 31C81 7 231-9 312 9Q321 12 316 19Q314 22 302 20C206 6 87 20 6 36Q-3 37 4 31"/>
+                <path d="M125 38C157 29 247 22 272 28Q281 31 271 34C236 33 179 36 127 42Q120 42 125 38"/>
+              </svg>
+            </h1>
+            <div class="annotations" aria-label="Składniki">
+              <span class="note note-berry">maliny<svg aria-hidden="true"><use href="#swoop"/></svg></span>
+              <span class="note note-banana">banan<svg aria-hidden="true"><use href="#swoop"/></svg></span>
+              <span class="note note-oats">płatki owsiane<svg aria-hidden="true"><use href="#swoop"/></svg></span>
+            </div>
+            <div class="stars" aria-hidden="true">
+              <svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+              <svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+            </div>
+          </div>
+
+          <div class="chapter drop" aria-hidden="true"><span>Wrzuć</span><span>składniki!</span></div>
+          <div class="chapter mix" aria-hidden="true"><span>Pełne</span><span>obroty!</span></div>
+          <div class="chapter serve" aria-hidden="true"><span>I już</span><span>gotowe!</span></div>
+          <svg class="burst burst-left" aria-hidden="true"><use href="#rays"/></svg>
+          <svg class="burst burst-right" aria-hidden="true"><use href="#rays"/></svg>
+          <p class="sr-only">Maliny, kawałki banana i płatki owsiane wpadają do blendera z napojem owsianym. Blender miksuje je na gładko. Różowe smoothie trafia do szklanki.</p>
+
+          <div class="controls">
+            <button type="button" class="sound" aria-label="Dźwięk" aria-pressed="false">
+              <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="sound-name">Dźwięk <span>wył.</span></span>
+            </button>
+            <button type="button" class="cue">
+              <span>Przewiń, żeby zmiksować</span>
+              <span class="scroll-arrow"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            </button>
+            <div class="counter" aria-hidden="true"><span>01</span><div><i></i></div>03</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="przepis" tabindex="-1" aria-labelledby="recipe-title">
+        <svg class="edge" aria-hidden="true" viewBox="0 0 1440 62" preserveAspectRatio="none">
+          <path fill="currentColor" d="M0 26C234-63 493 103 790 44S1214-6 1440 33V62H0Z"/>
+        </svg>
+        <div class="recipe-layout">
+          <figure>
+            <img src="/src/art/breakfast.webp" width="1280" height="1280" alt="Malinowe smoothie ze świeżymi malinami, bananem i miseczką płatków owsianych" loading="lazy" />
+          </figure>
+          <div class="recipe">
+            <h2 id="recipe-title">Malinowe <em>smoothie</em></h2>
+            <div class="serving">
+              <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2"/></svg>5 min</div>
+              <div class="portions" role="group" aria-label="Liczba porcji">
+                <button aria-label="Zmniejsz liczbę porcji" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+                <output aria-live="polite">1 porcja</output>
+                <button aria-label="Zwiększ liczbę porcji"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+            </div>
+            <dl class="ingredients">
+              <div><dt>Maliny</dt><dd data-amount="100">100 g</dd></div>
+              <div><dt>Dojrzały banan</dt><dd data-amount="1">1 szt.</dd></div>
+              <div><dt>Płatki owsiane błyskawiczne</dt><dd data-amount="20">20 g</dd></div>
+              <div><dt>Napój owsiany</dt><dd data-amount="150">150 ml</dd></div>
+            </dl>
+            <p>Wlej napój owsiany do blendera. Dodaj umyte maliny, pokrojonego banana i płatki. Miksuj do uzyskania gładkiej konsystencji. Przelej do szklanki i udekoruj miętą.</p>
+            <div class="tools">
+              <button type="button" class="pill copy">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2.5"/><path d="M15 4V3H4v13h1"/></svg>
+                <span aria-live="polite">Kopiuj przepis</span>
+              </button>
+              <button type="button" class="print">
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
+                Drukuj
+              </button>
+            </div>
+          </div>
+        </div>
+        <footer>
+          <a class="logo" href="#start" aria-label="Frulli, wróć na początek">frulli<svg aria-hidden="true"><use href="#sprout"/></svg></a>
+          <a href="#start" class="replay">Jeszcze raz<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

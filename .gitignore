@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+.study/
+.impeccable/
+.agents/
+skills-lock.json
+PRODUCT.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.env*
+*.mp4

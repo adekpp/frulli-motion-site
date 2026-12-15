@@ -1,0 +1,23 @@
+{
+  "name": "frulli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "assets": "node tools/assets.mjs",
+    "test": "npm run build && node tools/check.mjs",
+    "standalone": "node tools/standalone.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  }
+}

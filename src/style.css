@@ -1,0 +1,446 @@
+@font-face {
+  font-family: Caprasimo;
+  src: url('./fonts/caprasimo-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Caprasimo;
+  /* Match the Polish diacritics omitted from the Caprasimo character set. */
+  src: url('./fonts/fraunces-latin-ext-full-normal.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+  font-variation-settings: "wght" 900, "SOFT" 100, "opsz" 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: Figtree;
+  src: url('./fonts/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Figtree;
+  src: url('./fonts/figtree-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url('./fonts/caveat-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url('./fonts/caveat-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+  font-display: swap;
+}
+:root {
+  --juice: #e62051;
+  --jam: #8d0b38;
+  --ink: #710e2f;
+  --cream: #fff3e7;
+  --paper: #ffced9;
+  --gutter: clamp(24px, 4.65vw, 128px);
+  --display: Caprasimo, Georgia, serif;
+  color: var(--ink);
+  font: 550 100%/1.45 Figtree, sans-serif;
+  background: var(--paper);
+  scrollbar-color: #af2549 #ffd7e0;
+  scrollbar-width: thin;
+  font-synthesis: none;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, dl, dd, figure { margin: 0 }
+button, a {
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:disabled { opacity: .35; cursor: default }
+button:focus-visible, a:focus-visible { outline: 3px solid #611035; outline-offset: 5px }
+button:active:not(:disabled), .pill:active { scale: .96 }
+::selection { color: #fff; background: var(--jam) }
+svg { display: block; overflow: visible }
+.icons, .sr-only, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.skip:focus { position: fixed; inset: 14px auto auto 14px; padding: 10px 24px; z-index: 20; background: var(--cream) }
+.icon {
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.story { height: 685vh; height: 685svh }
+.stage {
+  --bar: clamp(22px, 4svh, 64px);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 48% 46%, #ffe6dd 0%, #ffdae0 42%, #ffc5d4 79%, #ffb5c8 110%);
+}
+.light, .scene, .intro, .chapter, .controls, .annotations, .stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.light { background: radial-gradient(ellipse at center,#fff2d6, #ffd8c0 54%, #ffb9bd); opacity: 0 }
+.stage::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: max(115px, 16dvh);
+  background: linear-gradient(180deg,var(--paper),#ffced9d9 51%,transparent);
+  opacity: var(--veil,0);
+  pointer-events: none;
+}
+.scene { display: block; z-index: 2 }
+.masthead, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+}
+.masthead { position: absolute; z-index: 6; inset: var(--bar) 0 auto }
+.logo {
+  font: 400 clamp(36px, 3.2vw, 66px)/1 var(--display);
+  letter-spacing: -.04em;
+  color: var(--jam);
+  position: relative;
+  transform: rotate(-5deg);
+  padding-right: .07em;
+}
+.logo svg { width: .56em; height: .34em; position: absolute; right: -.13em; top: -.145em; transform: rotate(12deg) }
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 3.4vw, 78px);
+}
+nav button {
+  font-size: clamp(15px, 1.12vw, 22px);
+  font-weight: 660;
+  position: relative;
+  height: 46px;
+  transition: color .2s;
+}
+nav button::after {
+  content: '';
+  position: absolute;
+  bottom: .1em;
+  left: 0;
+  width: 100%;
+  height: .37em;
+  border-top: .21em solid var(--juice);
+  border-radius: 65% 58% 0 0;
+  transform: rotate(-3deg) scaleX(0);
+  transition: transform .36s cubic-bezier(.27,.8,.26,1);
+}
+nav button[aria-current]::after, nav button:hover::after { transform: rotate(-3deg) scaleX(1) }
+.pill {
+  color: #fff7ec;
+  background: var(--jam);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  gap: .65em;
+  font: 700 clamp(14px, 1.085vw, 21px)/1.2 Figtree, sans-serif;
+  border-radius: 3em;
+  padding: 1em 1.55em;
+  transition: background .2s, transform .2s;
+}
+.pill:hover { background: #ad1243; transform: translateY(-2px) }
+.pill .icon { width: 1.23em; height: 1.23em }
+
+.intro { z-index: 3 }
+.display {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  translate: -50% -50%;
+  rotate: -4deg;
+  color: var(--jam);
+  text-align: center;
+  font: 400 min(11.6vw, 20.25dvh)/.855 var(--display);
+  letter-spacing: -.038em;
+}
+.display span { display: block; transform-origin: center }
+.display span:nth-child(2) { color: var(--juice); font-size: 1.05em }
+.accent { position: absolute; color: var(--juice); width: .39em; height: .42em; top: -.32em; left: -.127em }
+.swash { position: absolute; width: 2.12em; height: .285em; bottom: -.225em; right: .15em; fill: var(--juice); rotate: 1deg }
+.stars { color: #fffaf0 }
+.stars svg { width: min(2.6vw, 4dvh); height: min(3.2vw, 5dvh); position: absolute; translate: -50% -50% }
+.stars svg:nth-child(1) { left: 31.7%; top: 23.8%; rotate: 12deg; scale: .83 }
+.stars svg:nth-child(2) { left: 79.4%; top: 54.5%; rotate: 12deg }
+.stars svg:nth-child(3) { left: 20.1%; top: 55.8%; rotate: -8deg }
+.stars svg:nth-child(4) { left: 71%; top: 76%; scale: .62 }
+.note {
+  color: var(--jam);
+  font: 650 clamp(23px, min(2.3vw, 4.15dvh), 56px)/1 Caveat, cursive;
+  position: absolute;
+  white-space: nowrap;
+  translate: -50% -50%;
+}
+.note svg {
+  position: absolute;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 1.98em;
+  height: 1.57em;
+}
+.note-berry { left: 23.3%; top: 18.9%; rotate: -10deg }
+.note-berry svg { top: .95em; right: 61%; rotate: 9deg }
+.note-banana { left: 75.4%; top: 17.7%; rotate: 9deg }
+.note-banana svg { top: .8em; left: 54%; scale: -1 1; rotate: -16deg }
+.note-oats { left: 30.3%; top: 80.7%; rotate: 6deg }
+.note-oats svg { right: 96%; bottom: .72em; scale: 1 -1; rotate: -11deg; width: 1.55em; height: 1.3em }
+.chapter {
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 29%;
+  text-align: center;
+  font: 400 min(7vw, 12.5dvh)/1 var(--display);
+  color: var(--jam);
+  letter-spacing: -.035em;
+  visibility: hidden;
+  opacity: 0;
+  white-space: nowrap;
+}
+.chapter span:first-child { rotate: -6deg; text-align: right }
+.chapter span:last-child { color: var(--juice); rotate: -6deg; text-align: left }
+.drop { font-size: min(6.6vw, 11dvh) }
+.burst { position: absolute; z-index: 1; width: 5.4%; aspect-ratio: 1; opacity: 0; color: var(--juice); top: 29% }
+.burst-left { left: 32%; rotate: -12deg }
+.burst-right { right: 29%; scale: -1 1; rotate: -14deg }
+.controls {
+  z-index: 5;
+  padding: 0 var(--gutter) calc(var(--bar) + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.controls button { pointer-events: auto }
+.sound, .counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: clamp(42px, 3vw, 56px);
+  font-size: clamp(14px, 1.02vw, 19px);
+  font-weight: 660;
+}
+.waveform {
+  border-radius: 50%;
+  width: clamp(42px, 3vw, 56px);
+  height: 100%;
+  border: 1.35px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .15em;
+  transition: color .22s, background-color .22s, border-color .22s;
+}
+.waveform i { width: .145em; height: .43em; background: currentColor; border-radius: 2px }
+.waveform i:nth-child(2) { height: .96em; animation-delay: -.3s }
+.waveform i:nth-child(3) { height: 1.4em; animation-delay: -.46s }
+.waveform i:nth-child(4) { height: .82em; animation-delay: -.19s }
+.sound[aria-pressed=true] i { animation-name: sound; animation-duration: .53s; animation-iteration-count: infinite; animation-direction: alternate }
+@keyframes sound { to { transform: scaleY(.32) } }
+.sound[aria-pressed=true] .waveform, .sound:hover .waveform { color: var(--cream); background-color: var(--jam); border-color: var(--jam) }
+.counter { font-variant-numeric: tabular-nums; letter-spacing: .03em }
+.counter div { height: 3px; border-radius: 6px; background: #95113d32; width: clamp(68px, 6.7vw, 126px); overflow: hidden }
+.counter i { display: block; height: 100%; background: var(--jam); transform-origin: left; transform: scaleX(.3333) }
+.cue {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(7.25% + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.75dvh, 23px);
+  font-size: clamp(15px, 1.17vw, 22px);
+  font-weight: 660;
+  white-space: nowrap;
+}
+.scroll-arrow {
+  --size: clamp(47px, 6.5dvh, 80px);
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  background: var(--jam);
+  color: #fff7eb;
+  border-radius: 50%;
+  transition: transform .3s, background-color .3s;
+}
+.scroll-arrow .icon { width: 47%; height: 47%; stroke-width: 1.8 }
+.cue:hover .scroll-arrow { transform: translateY(3px) scale(1.09); background: #bf1044 }
+.stage:is([data-action="1"],[data-action="2"],[data-action="3"]) .cue {
+  bottom: calc(2.15% + env(safe-area-inset-bottom));
+  flex-direction: row;
+  justify-content: center;
+  gap: .6em;
+}
+.stage:not([data-action="0"]) .scroll-arrow { --size: clamp(32px, 4.4dvh, 52px) }
+.stage[data-action="4"] .cue { bottom: 3%; gap: .75em; flex-direction: row }
+
+#przepis { position: relative; z-index: 7; background: var(--cream); outline: none; padding-top: 1px }
+.edge { color: var(--cream); position: absolute; width: 100%; height: min(4vw, 7vh); bottom: calc(100% - 1px) }
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  width: min(91%, 1480px);
+  margin: 0 auto;
+  padding: clamp(60px, 9svh, 130px) 0;
+  min-height: calc(100svh - 127px);
+}
+.recipe-layout figure { margin-inline: -8% }
+.recipe-layout img { display: block; width: 100%; height: auto; filter: drop-shadow(6px 15px 11px #811e3633) }
+.recipe { width: 94%; max-width: 560px }
+h2 { color: var(--jam); font: 400 clamp(52px, 6.4vw, 104px)/.93 var(--display); letter-spacing: -.038em }
+h2 em { display: block; color: var(--juice); font-style: normal }
+.serving, .serving > div, .tools, .print, .replay { display: flex; align-items: center; gap: .6em }
+.serving { font-weight: 730; margin: 34px 0 15px; justify-content: space-between }
+.portions button {
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  transition: background .2s, color .2s;
+}
+.portions button:enabled:hover { background: var(--jam); color: var(--cream) }
+.portions output { min-width: 4.8em; text-align: center }
+.ingredients { font-size: clamp(17px, 1.3vw, 22px); border-bottom: 1px solid #8d0b3833 }
+.ingredients div { display: flex; justify-content: space-between; gap: 1em; border-top: 1px solid #8d0b3833; padding-block: .69em }
+.ingredients dd { font-weight: 770; white-space: nowrap; font-variant-numeric: tabular-nums }
+.recipe p { margin: 25px 0 30px; font-size: clamp(16px, 1.24vw, 20px); line-height: 1.55; font-weight: 510 }
+.tools { gap: 32px }
+.print, .replay { font-weight: 700; min-height: 44px }
+.print:hover, .replay:hover { color: var(--juice) }
+footer { background: var(--paper); padding-block: 36px }
+.replay .icon { transform: rotate(180deg) }
+
+@media (max-aspect-ratio: 1/1) {
+  .display { font-size: min(17.7vw, 13dvh); top: 45.8% }
+  .note { font-size: clamp(21px, min(5.9vw, 3.5dvh), 39px) }
+  .note-berry { left: 38%; top: 18.5% }
+  .note-banana { left: 62%; top: 19.5% }
+  .note-oats { left: 40%; top: 73.8%; rotate: 3deg }
+  .note svg { width: 1.45em; height: 1.1em }
+  .note-berry svg { top: 1.09em }
+  .note-banana svg { top: 1.13em }
+  .note-oats svg { width: 1.2em; height: 1em; bottom: 1em; right: 80% }
+  .stars svg { width: 5vw; height: 6vw }
+  .stars svg:nth-child(1) { left: 48%; top: 29% }
+  .stars svg:nth-child(2) { left: 92%; top: 56% }
+  .stars svg:nth-child(3) { left: 8%; top: 56% }
+  .stars svg:nth-child(4) { left: 56%; top: 68% }
+  .chapter { grid-template-columns: auto auto; justify-content: center; align-content: start; padding-top: 15.5svh; gap: .24em; font-size: min(10.3vw, 7.3dvh); z-index: 3 }
+  .chapter span:nth-child(n) { rotate: -3deg }
+  .chapter span:last-child { translate: 0 -.16em }
+  .burst-left { left: 20%; top: 36% }
+  .burst-right { right: 20%; top: 36% }
+  .cue { bottom: calc(5.5% + env(safe-area-inset-bottom)) }
+  .stage:not([data-action="0"]) .cue { bottom: calc(4.4% + env(safe-area-inset-bottom)); gap: .4em }
+  .sound-name { display: none }
+}
+@media (max-width: 820px) {
+  nav { display: none }
+  .recipe-layout { width: min(87%, 540px); display: flex; flex-direction: column; padding: 5svh 0 70px }
+  .recipe-layout figure { margin: -4% -4% 1rem; width: 95% }
+  .recipe { width: 100% }
+  h2 { font-size: min(15vw, 86px) }
+  .serving { margin-top: 25px }
+  .tools { gap: 24px }
+  footer { padding-block: 28px }
+}
+@media (max-width: 650px) {
+  :root { --gutter: 5.7vw }
+  .stage { --bar: 3.4svh }
+  .logo { font-size: 34px }
+  .pill { font-size: 14px; padding: 1em 1.25em }
+  .recipe-link { font-size: 13px }
+  .counter { font-size: 12px; gap: 6px }
+  .counter div { width: 34px; height: 2px }
+  .sound-name { display: none }
+  .cue { font-size: 14px; gap: 12px }
+  .scroll-arrow { --size: 49px }
+  .display { font-size: min(18.3vw, 13dvh) }
+  .accent { left: 0; top: -.39em }
+  .swash { bottom: -.255em }
+}
+@media (max-height: 570px) and (min-aspect-ratio: 1/1) {
+  .stage { --bar: 12px }
+  .display { font-size: min(11.3vw, 18.5dvh) }
+  .recipe-link { font-size: 12px; padding: .8em 1.1em }
+  .logo { font-size: 29px }
+  .note { font-size: 20px }
+  .note-banana, .note-berry { top: 21% }
+  .cue { flex-direction: row; font-size: 13px; bottom: 5% }
+  .scroll-arrow { --size: 35px }
+  .sound, .counter { height: 36px; font-size: 12px }
+  .waveform { width: 36px }
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5) {
+  .chapter:not(.serve) { gap: 34%; font-size: 6.1vw }
+  .burst-right { right: 23% }
+  .burst-left { left: 29% }
+}
+@media (max-width: 430px) {
+  .stage:not([data-action="0"]) .counter div { width: 19px }
+  .stage:not([data-action="0"]) .cue { font-size: 13px }
+  .stage:not([data-action="0"]) .scroll-arrow { --size: 32px }
+}
+@media (max-width: 359px), (max-height: 470px) {
+  .counter div { width: 20px }
+  .stage:not([data-action="0"]) .counter { visibility: hidden }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story { height: 320svh }
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+@media print {
+  :root { background: white; font-size: 12pt }
+  .story, .skip, .tools, footer, .edge, .portions button { display: none }
+  #przepis { background: white }
+  .recipe-layout { min-height: 0; display: block; padding: 2cm 0 }
+  .recipe-layout figure { width: 32%; float: right; margin: 0 }
+  .recipe { width: 100%; max-width: none }
+  h2 { font-size: 36pt }
+  .serving { clear: both }
+}
